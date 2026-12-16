@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raahi | Car details</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{navy:'#10233f',deep:'#0b1b32',ink:'#172033',brand:'#f5a524',amber:'#d17c00',mist:'#f8fafc'},fontFamily:{sans:['Inter','sans-serif'],head:['Sora','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+.wrap{@apply max-w-[1200px] mx-auto px-5 xl:px-0}
+.btn{@apply inline-flex items-center justify-center rounded-lg bg-brand text-deep font-semibold text-sm px-5 h-11 hover:brightness-95}
+.navlink{@apply px-4 py-2 rounded-lg hover:text-navy}
+.box{@apply bg-white border border-slate-200 rounded-3xl shadow-sm}
+.sq{@apply grid place-items-center w-16 h-16 rounded-xl border border-slate-200 bg-white text-navy}
+.tabbtn{@apply py-5 mr-8 sm:mr-10 font-semibold text-slate-600 border-b-2 border-transparent -mb-px}
+.tabbtn.on{@apply text-navy border-brand}
+.inp{@apply w-full h-[72px] rounded-xl border border-slate-200 bg-white px-5 text-navy focus:outline-none focus:border-brand}
+.lbl{@apply block mb-3 font-semibold text-navy}
+.row{@apply flex justify-between items-center text-slate-500}
+.row b{@apply font-bold text-navy}
+.addon-row{@apply flex items-center gap-3 py-5 border-b border-slate-200 text-slate-600 cursor-pointer}
+.addon-row span{@apply ml-auto text-slate-400}
+.col{@apply space-y-3}
+.col h3{@apply text-brand font-semibold}
+.col a{@apply block}
+</style>
+</head>
+<body class="font-sans text-ink bg-white">
+
+<!-- Header -->
+<header class="sticky top-0 z-20 bg-white/95 border-b border-slate-200">
+  <div class="wrap h-[76px] flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-2.5 font-head font-bold text-2xl text-deep"><span class="bg-brand rounded-lg p-2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg></span>Raahi</a>
+    <nav id="menu" class="hidden lg:flex absolute lg:static top-full inset-x-0 bg-white border-b lg:border-0 border-slate-200 flex-col lg:flex-row gap-1 lg:gap-2 p-5 lg:p-0 text-sm font-medium text-slate-700">
+      <a href="rides.html" class="navlink">Rides</a>
+      <a href="rent-a-car.html" class="navlink">Rent a Car</a>
+      <a href="rides.html#pricing" class="navlink">Pricing</a>
+      <a href="index.html#captain" class="navlink">Become a Captain</a>
+      <a href="index.html#why" class="navlink">About</a>
+      <a href="#footer" class="navlink">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4 sm:gap-5">
+      <a href="index.html#login" class="text-sm font-semibold">Log in</a>
+      <a href="index.html#signup" class="btn shadow-lg shadow-brand/30">Sign up</a>
+      <button class="lg:hidden text-2xl" aria-label="Open menu" onclick="menu.classList.toggle('hidden');menu.classList.toggle('flex')">☰</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap pt-16 lg:pt-[140px] pb-24">
+
+  <!-- Breadcrumb -->
+  <p class="text-slate-500"><a href="index.html" class="hover:text-navy">Home</a> / <a href="rent-a-car.html" class="hover:text-navy">Rent a car</a> / <span id="crumb"></span></p>
+
+  <!-- Gallery -->
+  <div id="gallery" class="grid grid-cols-2 lg:grid-cols-[2fr_1fr_1fr] gap-4 mt-14"></div>
+
+  <!-- Title -->
+  <div class="flex items-end justify-between gap-6 mt-14 pb-12 border-b border-slate-200">
+    <div>
+      <p id="tag" class="font-bold tracking-[.14em] uppercase text-amber"></p>
+      <h1 id="title" class="font-head font-bold text-4xl md:text-6xl tracking-[-.03em] text-navy mt-6"></h1>
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-8 text-lg text-slate-500"><b class="text-amber">★ <span id="star"></span></b><span id="rev"></span> reviews <span>•</span> Automatic <span>•</span> Petrol</p>
+    </div>
+    <div class="flex gap-4">
+      <button id="heart" aria-label="Save car" class="sq" onclick="this.classList.toggle('text-red-500');this.firstChild.classList.toggle('fill-current')"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/></svg></button>
+      <a id="next" href="#" aria-label="Next car" class="sq"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-[1fr_540px] gap-12 lg:gap-20 items-start">
+
+    <!-- LEFT -->
+    <div>
+      <nav class="flex flex-wrap border-b border-slate-200">
+        <button class="tabbtn on" data-t="overview">Overview</button>
+        <button class="tabbtn" data-t="specs">Specs</button>
+        <button class="tabbtn" data-t="features">Features</button>
+        <button class="tabbtn" data-t="policy">Policy</button>
+        <button class="tabbtn" data-t="reviews">Reviews</button>
+      </nav>
+
+      <section id="overview" class="pt-14">
+        <h2 id="head" class="font-head text-3xl font-medium text-navy"></h2>
+        <p id="desc" class="mt-8 text-lg leading-8 text-slate-500"></p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-12 text-sm text-slate-600">
+          <p class="flex flex-col items-center gap-4 rounded-2xl bg-mist py-8 text-amber"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2 3 5"/></svg><span class="text-slate-600">5 seats</span></p>
+          <p class="flex flex-col items-center gap-4 rounded-2xl bg-mist py-8 text-amber"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v3M3 13h18"/></svg><span id="bags" class="text-slate-600"></span></p>
+          <p class="flex flex-col items-center gap-4 rounded-2xl bg-mist py-8 text-amber"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l3-4"/></svg><span class="text-slate-600">Automatic</span></p>
+          <p class="flex flex-col items-center gap-4 rounded-2xl bg-mist py-8 text-amber"><svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><path d="M8 14v2M12 14v4M16 14v2"/></svg><span class="text-slate-600">Climate AC</span></p>
+        </div>
+      </section>
+
+      <section id="specs" class="hidden pt-14">
+        <h2 class="font-head text-3xl font-medium text-navy">Specifications</h2>
+        <dl id="specList" class="mt-8 divide-y divide-slate-200 text-lg"></dl>
+      </section>
+
+      <section id="features" class="hidden pt-14">
+        <h2 class="font-head text-3xl font-medium text-navy">Features</h2>
+        <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-4 mt-8 text-lg text-slate-600">
+          <li>✓ Climate AC</li><li>✓ Bluetooth audio</li><li>✓ Reverse camera</li><li>✓ Cruise control</li><li>✓ USB charging</li><li>✓ Airbags</li>
+        </ul>
+      </section>
+
+      <section id="policy" class="hidden pt-14">
+        <h2 class="font-head text-3xl font-medium text-navy">Rental policy</h2>
+        <ul class="mt-8 space-y-4 text-lg leading-8 text-slate-500">
+          <li>Free cancellation until 17 May.</li>
+          <li>A valid driving license is required at pickup.</li>
+          <li>Return the car with the same fuel level.</li>
+          <li>Late returns are charged by the hour.</li>
+        </ul>
+      </section>
+
+      <section id="reviews" class="hidden pt-14">
+        <h2 class="font-head text-3xl font-medium text-navy"><span class="text-amber">★ <span id="star2"></span></span> · <span id="rev2"></span> reviews</h2>
+        <p class="mt-8 text-lg leading-8 text-slate-500">“Clean car, on-time handover and the whole process took minutes.”</p>
+        <p class="mt-3 font-semibold text-navy">Hamza Ali <span class="font-normal text-slate-400">· Karachi</span></p>
+      </section>
+
+      <h2 class="font-head font-bold text-4xl md:text-5xl tracking-[-.03em] text-navy mt-24">You may also like</h2>
+      <div id="similar" class="grid sm:grid-cols-3 gap-6 mt-14"></div>
+    </div>
+
+    <!-- RIGHT: booking card -->
+    <aside class="box p-8 sm:p-10 lg:sticky lg:top-24">
+      <p class="text-sm text-slate-400">From</p>
+      <p class="font-head text-4xl font-medium text-navy mt-2">Rs. <span id="rate"></span> <small class="font-sans text-sm font-normal text-slate-400">/ day</small></p>
+      <div class="grid grid-cols-2 gap-4 mt-10">
+        <div><label class="lbl" for="pu">Pickup</label><input id="pu" type="date" class="inp"></div>
+        <div><label class="lbl" for="ret">Return</label><input id="ret" type="date" class="inp"></div>
+      </div>
+      <label class="flex items-center justify-between mt-10 text-lg font-medium text-navy cursor-pointer">With driver <input type="checkbox" class="appearance-none w-9 h-9 rounded-lg border border-slate-300 checked:bg-brand checked:border-brand"></label>
+      <p class="mt-8 text-lg font-medium text-navy">Add-ons</p>
+      <label class="addon-row mt-2"><input type="checkbox" value="500" class="addon w-5 h-5 accent-amber-500">Child seat <span>Rs. 500</span></label>
+      <label class="addon-row"><input type="checkbox" value="300" class="addon w-5 h-5 accent-amber-500">GPS navigation <span>Rs. 300</span></label>
+      <div class="space-y-4 mt-6">
+        <p class="row"><span id="days"></span><b id="sub"></b></p>
+        <p id="addRow" class="row hidden">Add-ons <b id="add"></b></p>
+        <p class="row">Taxes <b id="tax"></b></p>
+      </div>
+      <p class="flex justify-between items-center border-t border-slate-200 mt-6 pt-6 font-head font-bold text-navy text-2xl">Total <span id="total"></span></p>
+      <a href="booking.html" class="mt-8 flex items-center justify-center gap-3 h-16 rounded-xl bg-brand text-deep font-bold text-lg hover:brightness-95">Reserve now <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <p class="mt-6 flex items-center justify-center gap-2 text-sm text-slate-500"><svg class="w-4 h-4 text-green-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Free cancellation until 17 May</p>
+    </aside>
+  </div>
+</main>
+
+<!-- Footer -->
+<footer id="footer" class="bg-deep text-slate-400 text-sm pt-16 pb-8">
+  <div class="wrap">
+    <div class="grid grid-cols-2 md:grid-cols-[2.2fr_1.2fr_1.2fr_1fr] gap-8">
+      <div class="col-span-2 md:col-span-1">
+        <a href="index.html" class="inline-flex flex-col gap-1 font-head font-bold text-white"><span class="bg-brand rounded-xl p-3 text-deep"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg></span>Raahi</a>
+        <p class="mt-6 max-w-[310px] text-base leading-6">Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.</p>
+        <div class="flex gap-3 mt-6 text-white">
+          <a href="#" aria-label="Email" class="grid place-items-center w-9 h-9 border border-white/20 rounded-full">@</a>
+          <a href="#" aria-label="Chat" class="grid place-items-center w-9 h-9 border border-white/20 rounded-full">○</a>
+          <a href="#" aria-label="Send" class="grid place-items-center w-9 h-9 border border-white/20 rounded-full">➤</a>
+        </div>
+      </div>
+      <div class="col"><h3>Company</h3><a href="index.html#why">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#footer">Contact</a></div>
+      <div class="col"><h3>Services</h3><a href="rides.html#rides">Bike</a><a href="rides.html#rides">Car</a><a href="rides.html#rides">AC Car</a><a href="rent-a-car.html">Car Rental</a></div>
+      <div class="col"><h3>Support</h3><a href="#">Help center</a><a href="#">Safety</a><a href="#">Terms</a><a href="#">Privacy</a></div>
+    </div>
+    <div class="border-t border-white/15 mt-14 pt-7 flex flex-wrap gap-3 justify-between text-xs"><p>© 2026 Raahi. All rights reserved.</p><p>English ⌄</p></div>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>'Rs. '+n.toLocaleString('en-US');
+const icon=d=>`<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+
+// Car data (the 4 cars from the listing page)
+const cars={
+  'suzuki-alto':{n:'Suzuki Alto',badge:'Hatchback',tag:'Compact hatchback',title:'Suzuki Alto VXL 2023',rate:4500,star:'4.7',rev:84,bags:2,
+    head:'Easy, economical and made for the city',
+    desc:'The Alto is a compact hatchback that makes tight streets and parking simple. This verified 2023 model is professionally cleaned before every rental.'},
+  'honda-city':{n:'Honda City',badge:'Sedan',tag:'Comfort sedan',title:'Honda City Aspire 2023',rate:8500,star:'4.9',rev:97,bags:3,
+    head:'Smooth, spacious and effortless to drive',
+    desc:'The City is a comfortable sedan for office runs, airport pickups and weekend plans. This verified 2023 model is professionally cleaned before every rental.'},
+  'toyota-corolla':{n:'Toyota Corolla',badge:'Popular',tag:'Premium sedan',title:'Toyota Corolla Altis 2023',rate:12500,star:'4.8',rev:126,bags:3,
+    head:'Confident, comfortable and road-trip ready',
+    desc:'The Corolla Altis is a refined sedan for city meetings, family trips and long motorway drives. This verified 2023 model is professionally cleaned before every rental.'},
+  'toyota-hiace':{n:'Toyota Hiace',badge:'Van',tag:'Family van',title:'Toyota Hiace 2023',rate:18000,star:'4.8',rev:73,bags:6,
+    head:'Room for the whole group and all the luggage',
+    desc:'The Hiace is a roomy van for family outings, events and group travel. This verified 2023 model is professionally cleaned before every rental.'}
+};
+const slugs=Object.keys(cars);
+const q=new URLSearchParams(location.search).get('car');
+const slug=cars[q]?q:'toyota-corolla';
+const c=cars[slug];
+// Images: names exactly as in the folder
+const photos={
+  'suzuki-alto':'.suzuki alto.avif',
+  'honda-city':'.honda city.avif',
+  'toyota-corolla':'.Toyota Corola.avif',
+  'toyota-hiace':'.toyota hiace.avif'
+};
+const img=s=>`./${encodeURI(photos[s])}`;
+
+// Fill page text
+document.title=`Raahi | ${c.title}`;
+$('crumb').textContent=c.n;
+$('tag').textContent=c.tag;
+$('title').textContent=c.title;
+['star','star2'].forEach(id=>$(id).textContent=c.star);
+['rev','rev2'].forEach(id=>$(id).textContent=c.rev);
+$('head').textContent=c.head;
+$('desc').textContent=c.desc;
+$('bags').textContent=c.bags+' bags';
+$('rate').textContent=c.rate.toLocaleString('en-US');
+$('next').href='view-car.html?car='+slugs[(slugs.indexOf(slug)+1)%slugs.length];
+$('specList').innerHTML=[['Year','2023'],['Seats','5'],['Bags',c.bags],['Transmission','Automatic'],['Fuel','Petrol'],['Air conditioning','Climate AC']]
+  .map(([k,v])=>`<div class="flex justify-between py-4"><dt class="text-slate-500">${k}</dt><dd class="font-semibold text-navy">${v}</dd></div>`).join('');
+
+// Gallery: selected car big, all four cars as small tiles
+$('gallery').innerHTML=
+  `<img src="${img(slug)}" alt="${c.n}" class="col-span-2 lg:col-span-1 lg:row-span-2 w-full h-[300px] lg:h-full object-cover rounded-3xl bg-slate-200">`+
+  slugs.map(s=>`<img src="${img(s)}" alt="${cars[s].n}" class="w-full h-[200px] lg:h-[330px] object-cover rounded-3xl bg-slate-200">`).join('');
+
+// You may also like (the other cars)
+$('similar').innerHTML=slugs.filter(s=>s!==slug).map(s=>{const o=cars[s];return `
+  <article class="box overflow-hidden">
+    <div class="relative h-[260px] bg-slate-200">
+      <img src="${img(s)}" alt="${o.n}" class="w-full h-full object-cover">
+      <span class="absolute top-4 left-4 bg-brand rounded-full px-3 py-1.5 text-xs font-bold text-deep">${o.badge}</span>
+    </div>
+    <div class="p-6">
+      <div class="flex justify-between items-start gap-2"><h3 class="font-head text-xl text-navy">${o.n}</h3><span class="text-sm font-bold text-amber whitespace-nowrap">★ ${o.star}</span></div>
+      <p class="text-sm text-slate-400 mt-2">or similar</p>
+      <div class="flex gap-4 border-y border-slate-100 my-5 py-4 text-sm text-slate-500">
+        <span class="flex items-center gap-1.5">${icon('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2 3 5"/>')}5</span>
+        <span class="flex items-center gap-1.5">${icon('<path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l3-4"/>')}Auto</span>
+        <span class="flex items-center gap-1.5">${icon('<path d="M4 21V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16M3 21h11M13 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3"/>')}Petrol</span>
+      </div>
+      <div class="flex justify-between items-center gap-2">
+        <p class="font-head font-bold text-xl text-navy whitespace-nowrap">${fmt(o.rate)}<small class="block mt-1 font-sans font-normal text-sm text-slate-400">/ day</small></p>
+        <a href="view-car.html?car=${s}" class="btn !px-4 whitespace-nowrap">View car</a>
+      </div>
+    </div>
+  </article>`}).join('');
+
+// Tabs
+document.querySelectorAll('.tabbtn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabbtn').forEach(x=>x.classList.toggle('on',x===b));
+  ['overview','specs','features','policy','reviews'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.t));
+});
+
+// Price summary (3 days until both dates are picked)
+function calc(){
+  let d=Math.round((new Date($('ret').value)-new Date($('pu').value))/864e5);
+  if(!(d>0)) d=3;
+  const add=[...document.querySelectorAll('.addon:checked')].reduce((s,x)=>s+ +x.value,0);
+  const base=c.rate*d, tax=Math.round((base+add)*0.05);
+  $('days').textContent=`${fmt(c.rate)} × ${d} days`;
+  $('sub').textContent=fmt(base);
+  $('addRow').classList.toggle('hidden',!add);
+  $('add').textContent=fmt(add);
+  $('tax').textContent=fmt(tax);
+  $('total').textContent=fmt(base+add+tax);
+}
+document.querySelectorAll('#pu,#ret,.addon').forEach(el=>el.addEventListener('change',calc));
+calc();
+</script>
+</body>
+</html>

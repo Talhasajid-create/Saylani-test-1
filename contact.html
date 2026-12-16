@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raahi | Contact us</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{navy:'#10233f',deep:'#0b1b32',brand:'#f5a524',amber:'#d17c00',mist:'#f8fafc'},fontFamily:{sans:['Inter','sans-serif'],head:['Sora','sans-serif']}}}}
+</script>
+</head>
+<body class="font-sans text-navy bg-white">
+
+<header class="sticky top-0 z-20 bg-white border-b border-slate-200">
+  <div class="relative max-w-[1200px] mx-auto px-5 h-[76px] flex items-center justify-between">
+    <a href="index.html" class="flex items-center gap-2.5 font-head font-bold text-2xl"><span class="grid place-items-center w-9 h-9 rounded-lg bg-brand">⇄</span>Raahi</a>
+    <nav id="menu" class="hidden lg:flex absolute lg:static top-full inset-x-0 flex-col lg:flex-row gap-1 p-4 lg:p-0 bg-white border-b lg:border-0 text-sm font-medium text-slate-600">
+      <a class="px-3 py-2" href="rides.html">Rides</a>
+      <a class="px-3 py-2" href="rent-a-car.html">Rent a Car</a>
+      <a class="px-3 py-2" href="rides.html#pricing">Pricing</a>
+      <a class="px-3 py-2" href="captain.html">Become a Captain</a>
+      <a class="px-3 py-2" href="about.html">About</a>
+      <a class="px-3 py-2 rounded-lg bg-mist text-navy" href="contact.html">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3 sm:gap-5 text-sm font-semibold">
+      <a href="index.html#login">Log in</a>
+      <a href="index.html#signup" class="rounded-lg bg-brand px-4 py-2.5">Sign up</a>
+      <button class="lg:hidden text-2xl" aria-label="Open menu" onclick="menu.classList.toggle('hidden');menu.classList.toggle('flex')">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="bg-gradient-to-br from-mist to-blue-50 border-b border-slate-200 py-16 md:py-24">
+  <div class="max-w-[1200px] mx-auto px-5">
+    <p class="text-sm text-slate-500"><a href="index.html">Home</a> <span class="mx-2 text-brand">/</span> How can we help?</p>
+    <h1 class="mt-10 font-head font-bold text-4xl md:text-6xl tracking-tight">How can we help?</h1>
+    <p class="mt-6 max-w-xl text-lg leading-8 text-slate-500">Find quick answers or reach our friendly support team. We’re here around the clock.</p>
+  </div>
+</section>
+
+<main class="max-w-[1200px] mx-auto px-5 py-12">
+  <div id="contacts" class="grid md:grid-cols-3 gap-5"></div>
+
+  <div class="grid lg:grid-cols-2 gap-8 mt-16">
+    <form id="msgForm" class="border border-slate-200 rounded-3xl p-6 md:p-8">
+      <h2 class="font-head font-bold text-3xl md:text-4xl">Send us a message</h2>
+      <p class="mt-4 text-slate-500">We usually reply within one working day.</p>
+      <div class="grid sm:grid-cols-2 gap-5 mt-8">
+        <label class="text-sm font-semibold">Name<input required placeholder="Your name" class="block w-full mt-2 h-12 px-4 rounded-lg border border-slate-200 font-normal focus:outline-brand"></label>
+        <label class="text-sm font-semibold">Email<input type="email" required placeholder="you@example.com" class="block w-full mt-2 h-12 px-4 rounded-lg border border-slate-200 font-normal focus:outline-brand"></label>
+      </div>
+      <label class="block mt-5 text-sm font-semibold">Message<textarea required rows="5" placeholder="How can we help?" class="block w-full mt-2 p-4 rounded-lg border border-slate-200 font-normal focus:outline-brand"></textarea></label>
+      <button class="mt-6 rounded-lg bg-brand px-6 py-3 text-sm font-semibold">Send message →</button>
+      <p id="sent" role="status" class="hidden mt-4 text-sm font-semibold text-green-700">Shukriya! Form check ho gaya (demo: message abhi kahin bheja nahi jata).</p>
+    </form>
+    <div class="min-h-[360px] rounded-3xl bg-blue-50 grid place-content-center justify-items-center gap-6 p-6 text-center">
+      <span class="text-7xl">🗺️</span>
+      <div class="bg-white rounded-2xl shadow-xl px-10 py-6 text-sm text-slate-500"><b class="block text-navy">Raahi Lahore office</b><p class="mt-2">Gulberg III, Lahore</p><p class="mt-1">Mon–Sat, 9am–6pm</p></div>
+    </div>
+  </div>
+</main>
+
+<section class="bg-mist py-16">
+  <div class="max-w-3xl mx-auto px-5">
+    <p class="text-center text-xs font-bold tracking-widest text-amber">HELP CENTRE</p>
+    <h2 class="mt-3 text-center font-head font-bold text-3xl md:text-4xl">Frequently asked questions</h2>
+    <div id="tabs" class="flex flex-wrap justify-center gap-3 mt-10"></div>
+    <div id="faqs" class="mt-8 border-t border-slate-200"></div>
+    <div class="mt-14 flex flex-col sm:flex-row items-center justify-between gap-5 rounded-2xl bg-navy p-8 text-white text-center sm:text-left">
+      <div class="flex items-center gap-5"><span class="text-3xl">💬</span><div><h3 class="font-head font-semibold text-lg">Still need help?</h3><p class="text-sm text-slate-400">Chat with our support team now.</p></div></div>
+      <a href="mailto:support@raahi.pk" class="rounded-lg bg-white text-navy text-sm font-semibold px-7 py-3">Start live chat</a>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-deep text-slate-400 pt-16 pb-8">
+  <div class="max-w-[1200px] mx-auto px-5">
+    <div id="cols" class="grid grid-cols-2 md:grid-cols-[2fr_1fr_1fr_1fr] gap-8">
+      <div class="col-span-2 md:col-span-1">
+        <p class="flex items-center gap-2.5 font-head font-bold text-2xl text-white"><span class="grid place-items-center w-12 h-12 rounded-lg bg-brand text-deep">⇄</span>Raahi</p>
+        <p class="mt-5 max-w-md leading-7">Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.</p>
+        <div class="flex gap-3 mt-6 text-white">
+          <a href="mailto:support@raahi.pk" aria-label="Email" class="grid place-items-center w-10 h-10 rounded-full border border-white/20">@</a>
+          <a href="#" aria-label="Chat" class="grid place-items-center w-10 h-10 rounded-full border border-white/20">○</a>
+          <a href="#" aria-label="Send" class="grid place-items-center w-10 h-10 rounded-full border border-white/20">➤</a>
+        </div>
+      </div>
+    </div>
+    <div class="flex justify-between mt-14 pt-7 border-t border-white/15 text-sm"><p>© 2026 Raahi. All rights reserved.</p><p>English ⌄</p></div>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+
+$('contacts').innerHTML=[['📞','Call us','+92 300 0000000','tel:+923000000000'],['✉️','Email us','support@raahi.pk','mailto:support@raahi.pk'],['📍','Visit us','Gulberg III, Lahore','https://maps.google.com/?q=Gulberg+III+Lahore']]
+.map(([i,t,d,h])=>`<a href="${h}" class="flex items-center gap-5 p-6 rounded-2xl border border-slate-200 hover:shadow-lg"><span class="grid place-items-center w-14 h-14 rounded-xl bg-amber-50 text-2xl">${i}</span><span class="flex-1"><b class="block">${t}</b><span class="text-sm text-slate-500">${d}</span></span><span class="text-slate-400">→</span></a>`).join('');
+
+const data={
+Booking:[['How do I book a ride?','Enter your pickup and drop-off, choose a ride type, and confirm. Your captain details appear instantly.'],['Can I pay in cash?','Yes. You can pay by cash, card, Easypaisa or JazzCash.'],['Are Raahi captains verified?','Yes. Every captain goes through identity and vehicle checks.'],['Can I cancel my booking?','Yes, you can cancel from the app before your ride starts.']],
+Payments:[['Which payment methods can I use?','Cash, card, Easypaisa and JazzCash.'],['Is the fare fixed?','You see the price before you start your ride.']],
+Safety:[['How are captains checked?','Identity and vehicle checks are done for every captain.'],['Can I share my trip?','Yes, you can share your live trip with family or friends.']],
+Captains:[['How do I become a captain?','Open the Become a Captain page and submit your details.'],['Can I choose my hours?','Yes, you drive on your own schedule.']],
+Rentals:[['Can I rent a car with a driver?','Yes, select the “With driver” option when searching.'],['How is the rent charged?','Rentals are priced per day.']]
+};
+
+function showFaq(name){
+  $('tabs').innerHTML=Object.keys(data).map(k=>`<button type="button" data-k="${k}" class="px-6 py-3 rounded-full text-sm font-semibold border ${k===name?'bg-brand border-brand':'bg-white border-slate-200 text-slate-500'}">${k}</button>`).join('');
+  $('faqs').innerHTML=data[name].map(([q,a],i)=>`<details ${i?'':'open'} class="group border-b border-slate-200"><summary class="flex justify-between gap-4 py-6 cursor-pointer list-none font-head font-semibold">${q}<span class="group-open:rotate-180">⌄</span></summary><p class="pb-6 text-slate-500">${a}</p></details>`).join('');
+}
+$('tabs').onclick=e=>{if(e.target.dataset.k)showFaq(e.target.dataset.k)};
+showFaq('Booking');
+
+$('cols').insertAdjacentHTML('beforeend',[
+['Company',['About','about.html'],['Careers','#'],['Press','#'],['Contact','contact.html']],
+['Services',['Bike','rides.html'],['Car','rides.html'],['AC Car','rides.html'],['Car Rental','rent-a-car.html']],
+['Support',['Help center','contact.html#faqs'],['Safety','#'],['Terms','#'],['Privacy','#']]
+].map(([h,...l])=>`<div class="space-y-4"><h3 class="font-semibold text-brand">${h}</h3>${l.map(([t,u])=>`<a class="block" href="${u}">${t}</a>`).join('')}</div>`).join(''));
+
+$('msgForm').onsubmit=e=>{e.preventDefault();e.target.reset();$('sent').classList.remove('hidden')};
+</script>
+</body>
+</html>

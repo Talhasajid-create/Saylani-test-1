@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raahi | Choose how you travel</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{navy:'#10233f',deep:'#0b1b32',ink:'#172033',brand:'#f5a524',amber:'#d17c00',mist:'#f8fafc',cream:'#fef9f1'},fontFamily:{sans:['Inter','sans-serif'],head:['Sora','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+.wrap{@apply max-w-[1200px] mx-auto px-5 xl:px-0}
+.card{@apply bg-white border border-slate-200 rounded-2xl p-8 shadow-sm}
+.btn{@apply inline-flex items-center justify-center gap-3 rounded-lg bg-brand text-deep font-semibold text-sm px-5 h-11 hover:brightness-95}
+.navlink{@apply px-4 py-2 rounded-lg hover:text-navy}
+.num{@apply font-head font-bold text-sm text-slate-300}
+.icon{@apply mt-10 text-4xl}
+.ridetitle{@apply font-head font-bold text-4xl md:text-5xl tracking-tight text-navy mt-6}
+.ridedesc{@apply mt-5 text-lg text-slate-500}
+.specs{@apply grid sm:grid-cols-2 gap-x-6 gap-y-4 mt-8 text-slate-600}
+.specs li{@apply before:content-['✓'] before:mr-3 before:text-green-600}
+.ridepic{@apply w-full h-[300px] sm:h-[400px] lg:h-[500px] object-cover rounded-[32px] bg-slate-200}
+.th{@apply px-6 py-5 text-xs font-bold tracking-wider uppercase text-slate-500 whitespace-nowrap}
+.td{@apply px-6 py-6 text-sm whitespace-nowrap first:font-bold first:text-navy}
+.h2{@apply font-head font-bold text-4xl md:text-5xl tracking-tight text-navy}
+.h3{@apply font-head font-semibold text-2xl text-navy mt-8}
+.safe{@apply mt-5 leading-7 text-slate-500}
+.faq{@apply border-b border-slate-200}
+.faq summary{@apply flex justify-between gap-4 py-6 font-head font-semibold text-lg text-navy cursor-pointer list-none after:content-['⌄']}
+.faq p{@apply pb-6 text-slate-500}
+.col{@apply space-y-3}
+.col h3{@apply text-brand font-semibold}
+.col a{@apply block}
+</style>
+</head>
+<body class="font-sans text-ink bg-white">
+
+<header class="sticky top-0 z-20 bg-white/95 border-b border-slate-200">
+  <div class="wrap relative h-[76px] flex items-center justify-between gap-4">
+    <a href="index.html" class="flex items-center gap-2.5 font-head font-bold text-2xl text-deep"><span class="bg-brand rounded-lg p-2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg></span>Raahi</a>
+    <nav id="menu" class="hidden lg:flex absolute lg:static top-full inset-x-0 bg-white border-b lg:border-0 border-slate-200 flex-col lg:flex-row gap-1 lg:gap-2 p-5 lg:p-0 text-sm font-medium text-slate-700">
+      <a href="rides.html" class="navlink bg-mist font-semibold text-navy">Rides</a>
+      <a href="rent-a-car.html" class="navlink">Rent a Car</a>
+      <a href="#pricing" class="navlink">Pricing</a>
+      <a href="captain.html" class="navlink">Become a Captain</a>
+      <a href="about.html" class="navlink">About</a>
+      <a href="contact.html" class="navlink">Contact</a>
+    </nav>
+    <div class="flex items-center gap-3 sm:gap-5">
+      <a href="index.html#login" class="text-sm font-semibold">Log in</a>
+      <a href="index.html#signup" class="btn shadow-lg shadow-brand/30">Sign up</a>
+      <button class="lg:hidden text-2xl" aria-label="Open menu" onclick="menu.classList.toggle('hidden');menu.classList.toggle('flex')">☰</button>
+    </div>
+  </div>
+</header>
+
+<section class="bg-gradient-to-br from-[#f6f8fc] to-[#eaf1fb] border-b border-slate-200">
+  <div class="wrap py-16 lg:py-[100px] grid lg:grid-cols-[1.3fr_1fr] gap-10 items-center">
+    <div>
+      <p class="text-sm text-slate-600"><a href="index.html" class="hover:text-navy">Home</a> <span class="mx-3 text-brand">/</span> Choose how you travel</p>
+      <h1 class="font-head font-bold text-5xl sm:text-6xl leading-[1.1] tracking-[-.04em] text-navy mt-8">Choose how you travel</h1>
+      <p class="mt-8 max-w-[640px] text-lg leading-8 text-slate-500">From beating rush-hour traffic to a comfortable airport run, there’s a Raahi for every journey.</p>
+    </div>
+    <!-- IMAGE 1: upar wali (hero) picture ka path -->
+  </div>
+</section>
+
+<section id="rides" class="scroll-mt-24 py-16 lg:py-24">
+  <div class="wrap space-y-16 lg:space-y-28">
+
+    <article class="grid lg:grid-cols-2 gap-8 lg:gap-24 items-center">
+      <!-- IMAGE 2: Bike -->
+      <img src=".bike.avif" alt="Bike ride" class="ridepic">
+      <div>
+        <p class="num">01</p><div class="icon">🏍️</div>
+        <h2 class="ridetitle">Bike</h2>
+        <p class="ridedesc">Zip through busy streets and get there faster.</p>
+        <ul class="specs"><li>1 passenger</li><li>Base fare Rs. 60</li><li>Rs. 18 per km</li></ul>
+        <a href="booking.html" class="btn mt-10 shadow-lg shadow-brand/30">Book bike →</a>
+      </div>
+    </article>
+
+    <article class="grid lg:grid-cols-2 gap-8 lg:gap-24 items-center">
+      <!-- IMAGE 3: Car -->
+      <img src=".car.avif" alt="Car ride" class="ridepic lg:order-2">
+      <div class="lg:order-1">
+        <p class="num">02</p><div class="icon">🚗</div>
+        <h2 class="ridetitle">Car</h2>
+        <p class="ridedesc">Comfortable, dependable travel for everyday plans.</p>
+        <ul class="specs"><li>4 passengers</li><li>Base fare Rs. 150</li><li>Rs. 29 per km</li></ul>
+        <a href="booking.html" class="btn mt-10 shadow-lg shadow-brand/30">Book car →</a>
+      </div>
+    </article>
+
+    <article class="grid lg:grid-cols-2 gap-8 lg:gap-24 items-center">
+      <!-- IMAGE 4: AC Car -->
+      <img src=".bike.avif" alt="AC Car ride" class="ridepic">
+      <div>
+        <p class="num">03</p><div class="icon">❄️</div>
+        <h2 class="ridetitle">AC Car</h2>
+        <p class="ridedesc">Comfortable, dependable travel for everyday plans.</p>
+        <ul class="specs"><li>4 passengers</li><li>Base fare Rs. 220</li><li>Rs. 40 per km</li><li>Air conditioned</li></ul>
+        <a href="booking.html" class="btn mt-10 shadow-lg shadow-brand/30">Book ac car →</a>
+      </div>
+    </article>
+
+    <article class="grid lg:grid-cols-2 gap-8 lg:gap-24 items-center">
+      <!-- IMAGE 5: Rickshaw -->
+      <img src=".rikshaw.avif" alt="Rickshaw ride" class="ridepic lg:order-2">
+      <div class="lg:order-1">
+        <p class="num">04</p><div class="icon">🛺</div>
+        <h2 class="ridetitle">Rickshaw</h2>
+        <p class="ridedesc">Comfortable, dependable travel for everyday plans.</p>
+        <ul class="specs"><li>3 passengers</li><li>Base fare Rs. 100</li><li>Rs. 51 per km</li></ul>
+        <a href="booking.html" class="btn mt-10 shadow-lg shadow-brand/30">Book rickshaw →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section id="pricing" class="scroll-mt-20 bg-mist py-20 lg:py-28">
+  <div class="wrap">
+    <h2 class="h2">Compare your options</h2>
+    <p class="mt-5 text-lg text-slate-500">Transparent fares help you choose with confidence.</p>
+    <div class="mt-12 overflow-x-auto rounded-3xl border border-slate-200 bg-white">
+      <table class="w-full min-w-[760px] text-left">
+        <thead class="bg-mist"><tr class="border-b border-slate-200"><th class="th">Ride type</th><th class="th">Seats</th><th class="th">AC</th><th class="th">Base fare</th><th class="th">Per km</th><th class="th">Best for</th></tr></thead>
+        <tbody class="text-slate-700 divide-y divide-slate-200">
+          <tr><td class="td">Bike</td><td class="td">1</td><td class="td">—</td><td class="td">Rs. 60</td><td class="td">Rs. 18</td><td class="td">Traffic</td></tr>
+          <tr><td class="td">Car</td><td class="td">4</td><td class="td">—</td><td class="td">Rs. 150</td><td class="td">Rs. 29</td><td class="td">Daily trips</td></tr>
+          <tr><td class="td">AC Car</td><td class="td">4</td><td class="td">Yes</td><td class="td">Rs. 220</td><td class="td">Rs. 40</td><td class="td">Comfort</td></tr>
+          <tr><td class="td">Rickshaw</td><td class="td">3</td><td class="td">—</td><td class="td">Rs. 100</td><td class="td">Rs. 51</td><td class="td">Short hops</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="py-20 lg:py-28">
+  <div class="wrap text-center">
+    <h2 class="h2">Safety at every turn</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-14 text-left">
+      <article class="card"><div class="text-3xl">🧭</div><h3 class="h3">Live trip sharing</h3><p class="safe">Smart, built-in protection for every journey.</p></article>
+      <article class="card"><div class="text-3xl">🛡️</div><h3 class="h3">SOS button</h3><p class="safe">Smart, built-in protection for every journey.</p></article>
+      <article class="card"><div class="text-3xl">✅</div><h3 class="h3">Driver verification</h3><p class="safe">Smart, built-in protection for every journey.</p></article>
+      <article class="card"><div class="text-3xl">📱</div><h3 class="h3">Trip recording</h3><p class="safe">Smart, built-in protection for every journey.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="bg-mist py-20 lg:py-28">
+  <div class="wrap">
+    <h2 class="h2 text-center">Questions, answered</h2>
+    <div class="max-w-[800px] mx-auto mt-14 border-t border-slate-200">
+      <details class="faq" open><summary>How do I book a ride?</summary><p>Enter your pickup and drop-off, choose a ride type, and confirm. Your captain details appear instantly.</p></details>
+      <details class="faq"><summary>Can I pay in cash?</summary><p>Yes. You can pay in cash, by card, or with Easypaisa and JazzCash.</p></details>
+      <details class="faq"><summary>Are Raahi captains verified?</summary><p>Yes. Every captain goes through identity and vehicle checks before taking rides.</p></details>
+      <details class="faq"><summary>Can I cancel my booking?</summary><p>Yes. You can cancel from your booking screen before your captain arrives.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="bg-brand text-navy py-14 lg:py-16">
+  <div class="wrap flex flex-wrap items-center justify-between gap-6">
+    <div>
+      <h2 class="font-head font-bold text-3xl md:text-5xl tracking-tight">Ready to move with Raahi?</h2>
+      <p class="mt-4 text-lg text-navy/70">Book a safe, reliable ride in just a few taps.</p>
+    </div>
+    <a href="booking.html" class="btn !bg-navy !text-white !h-14 !px-7">Book a ride →</a>
+  </div>
+</section>
+
+<footer id="footer" class="bg-deep text-slate-400 text-sm pt-16 pb-8">
+  <div class="wrap">
+    <div class="grid grid-cols-2 md:grid-cols-[2.2fr_1.2fr_1.2fr_1fr] gap-8">
+      <div class="col-span-2 md:col-span-1">
+        <p class="font-head font-bold text-2xl text-white">Raahi</p>
+        <p class="mt-5 max-w-[310px] text-base leading-6">Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.</p>
+        <div class="flex gap-3 mt-6 text-white">
+          <a href="#" aria-label="Email" class="grid place-items-center w-9 h-9 border border-white/20 rounded-full">@</a>
+          <a href="#" aria-label="Chat" class="grid place-items-center w-9 h-9 border border-white/20 rounded-full">○</a>
+          <a href="#" aria-label="Send" class="grid place-items-center w-9 h-9 border border-white/20 rounded-full">➤</a>
+        </div>
+      </div>
+      <div class="col"><h3>Company</h3><a href="about.html">About</a><a href="#">Careers</a><a href="#">Press</a><a href="contact.html">Contact</a></div>
+      <div class="col"><h3>Services</h3><a href="#rides">Bike</a><a href="#rides">Car</a><a href="#rides">AC Car</a><a href="rent-a-car.html">Car Rental</a></div>
+      <div class="col"><h3>Support</h3><a href="contact.html">Help center</a><a href="#">Safety</a><a href="#">Terms</a><a href="#">Privacy</a></div>
+    </div>
+    <div class="border-t border-white/15 mt-14 pt-7 flex flex-wrap gap-3 justify-between text-xs"><p>© 2026 Raahi. All rights reserved.</p><p>English ⌄</p></div>
+  </div>
+</footer>
+
+</body>
+</html> 

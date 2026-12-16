@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raahi | Rent a car in Lahore</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{navy:'#10233f',deep:'#0b1b32',ink:'#172033',brand:'#f5a524',amber:'#d17c00',mist:'#f8fafc'},fontFamily:{sans:['Inter','sans-serif'],head:['Sora','sans-serif']}}}}
+</script>
+<style type="text/tailwindcss">
+.wrap{@apply max-w-[1200px] mx-auto px-5 xl:px-0}
+.btn{@apply inline-flex items-center justify-center rounded-lg bg-brand text-deep font-semibold text-sm px-5 h-11 hover:brightness-95}
+.navlink{@apply px-4 py-2 rounded-lg hover:text-navy}
+.box{@apply bg-white border border-slate-200 rounded-3xl shadow-sm}
+.page{@apply grid place-items-center w-11 h-11 sm:w-14 sm:h-14 rounded-lg border border-slate-200 text-lg text-slate-600}
+.col{@apply space-y-3}
+.col h3{@apply text-brand font-semibold}
+.col a{@apply block}
+.logo{@apply flex items-center gap-2.5 font-head font-bold text-2xl}
+</style>
+</head>
+<body class="font-sans text-ink bg-white">
+
+<!-- Header -->
+<header class="sticky top-0 z-20 bg-white/95 border-b border-slate-200">
+  <div class="wrap h-[76px] flex items-center justify-between gap-4">
+    <a href="index.html" class="logo text-deep"><span class="bg-brand rounded-lg p-2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg></span>Raahi</a>
+    <nav id="menu" class="hidden lg:flex absolute lg:static top-full inset-x-0 bg-white border-b lg:border-0 border-slate-200 flex-col lg:flex-row gap-1 lg:gap-2 p-5 lg:p-0 text-sm font-medium text-slate-700">
+      <a href="rides.html" class="navlink">Rides</a>
+      <a href="rent-a-car.html" class="navlink bg-mist font-semibold text-navy">Rent a Car</a>
+      <a href="rides.html#pricing" class="navlink">Pricing</a>
+      <a href="index.html#captain" class="navlink">Become a Captain</a>
+      <a href="index.html#why" class="navlink">About</a>
+      <a href="#footer" class="navlink">Contact</a>
+    </nav>
+    <div class="flex items-center gap-4 sm:gap-5">
+      <a href="index.html#login" class="text-sm font-semibold">Log in</a>
+      <a href="index.html#signup" class="btn shadow-lg shadow-brand/30">Sign up</a>
+      <button class="lg:hidden text-2xl" aria-label="Open menu" onclick="menu.classList.toggle('hidden');menu.classList.toggle('flex')">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="bg-gradient-to-br from-[#f6f8fc] to-[#eaf1fb]">
+  <div class="wrap py-12 lg:py-24">
+    <p class="text-sm text-slate-600"><a href="index.html" class="hover:text-navy">Home</a> <span class="mx-3 text-brand">/</span> Rent a car in Lahore</p>
+    <h1 class="font-head font-bold text-4xl sm:text-6xl lg:text-[76px] leading-[1.1] tracking-[-.04em] text-navy mt-6 lg:mt-8">Rent a car in Lahore</h1>
+    <p class="mt-6 lg:mt-8 max-w-[900px] text-lg lg:text-xl leading-8 text-slate-500">Choose from 24 verified cars with clear daily rates and flexible driver options.</p>
+  </div>
+</section>
+
+<!-- Search bar -->
+<section class="border-y border-slate-200 bg-white">
+  <div class="wrap py-6 grid grid-cols-2 lg:flex lg:flex-wrap items-center lg:justify-between gap-5">
+    <div id="fields" class="contents"></div>
+    <label class="flex items-center gap-2 font-semibold text-navy">With driver <input type="checkbox" class="w-5 h-5 accent-amber-500"></label>
+    <button class="btn !bg-navy !text-white !h-12 lg:!h-14 !px-8 !text-base col-span-2 lg:col-span-1">Update search</button>
+  </div>
+</section>
+
+<!-- Filters + cars -->
+<main class="wrap py-10 lg:py-12 grid lg:grid-cols-[320px_1fr] xl:grid-cols-[374px_1fr] gap-8 items-start">
+
+  <aside class="box p-6 lg:p-8 lg:sticky lg:top-24">
+    <h2 class="font-head text-2xl text-navy">Filters</h2>
+    <div class="flex justify-between items-end mt-8"><b class="font-head font-medium text-lg text-navy">Daily price</b><span class="text-xs text-slate-500">Rs. 3k—40k</span></div>
+    <input type="range" min="3000" max="40000" value="14000" class="w-full mt-5 accent-brand">
+    <div id="filters" class="sm:grid sm:grid-cols-2 sm:gap-x-8 lg:block"></div>
+    <p class="border-t border-slate-200 mt-8 pt-6"><a href="rent-a-car.html" class="font-semibold text-amber">Clear all filters</a></p>
+  </aside>
+
+  <section>
+    <div class="flex flex-wrap items-start justify-between gap-4">
+      <div><h2 class="font-head font-bold text-2xl text-navy">Showing 24 cars</h2><p class="text-sm text-slate-400 mt-2">Available for your dates</p></div>
+      <select class="h-12 sm:h-14 w-full sm:w-[215px] rounded-xl border border-slate-200 bg-white px-5 text-navy"><option>Recommended</option><option>Price: low to high</option><option>Price: high to low</option><option>Top rated</option></select>
+    </div>
+    <div id="cars" class="grid sm:grid-cols-2 xl:grid-cols-3 gap-6 mt-8"></div>
+    <div class="flex justify-center gap-2 sm:gap-3 mt-12">
+      <a href="#" class="page">←</a><a href="#" class="page !bg-brand !border-brand text-deep">1</a><a href="#" class="page">2</a><a href="#" class="page">3</a><a href="#" class="page">→</a>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer id="footer" class="bg-deep text-slate-400 text-sm pt-16 pb-8">
+  <div class="wrap">
+    <div class="grid grid-cols-2 md:grid-cols-[2.2fr_1.2fr_1.2fr_1fr] gap-8">
+      <div class="col-span-2 md:col-span-1">
+        <a href="index.html" class="inline-flex flex-col gap-1 font-head font-bold text-white"><span class="bg-brand rounded-xl p-3 text-deep"><svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg></span>Raahi</a>
+        <p class="mt-6 max-w-[310px] text-base leading-6">Ride or rent, anywhere in Pakistan. Safe, simple and always there when you need us.</p>
+        <div class="flex gap-3 mt-6 text-white">
+          <a href="#" aria-label="Email" class="grid place-items-center w-9 h-9 border border-white/20 rounded-full">@</a>
+          <a href="#" aria-label="Chat" class="grid place-items-center w-9 h-9 border border-white/20 rounded-full">○</a>
+          <a href="#" aria-label="Send" class="grid place-items-center w-9 h-9 border border-white/20 rounded-full">➤</a>
+        </div>
+      </div>
+      <div class="col"><h3>Company</h3><a href="index.html#why">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#footer">Contact</a></div>
+      <div class="col"><h3>Services</h3><a href="rides.html#rides">Bike</a><a href="rides.html#rides">Car</a><a href="rides.html#rides">AC Car</a><a href="rent-a-car.html">Car Rental</a></div>
+      <div class="col"><h3>Support</h3><a href="#">Help center</a><a href="#">Safety</a><a href="#">Terms</a><a href="#">Privacy</a></div>
+    </div>
+    <div class="border-t border-white/15 mt-14 pt-7 flex flex-wrap gap-3 justify-between text-xs"><p>© 2026 Raahi. All rights reserved.</p><p>English ⌄</p></div>
+  </div>
+</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const icon=(d,c='w-4 h-4')=>`<svg class="${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+
+// Search fields
+const cal='<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>';
+$('fields').innerHTML=[
+  ['<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>','City','Lahore'],
+  [cal,'Pickup','18 May, 10:00'],
+  [cal,'Return','21 May, 10:00']
+].map(([d,l,v])=>`<div class="flex items-center gap-3 text-amber">${icon(d,'w-6 h-6')}<p class="text-xs text-slate-400">${l}<b class="block text-base text-navy">${v}</b></p></div>`).join('');
+
+// Filters sidebar
+const filters={
+  'Car type':[['Hatchback',8],['Sedan',5],['SUV',10],['Van',11],['Luxury',13]],
+  'Transmission':[['Manual',5],['Automatic',10]],
+  'Fuel':[['Petrol',2],['Diesel',17],['Hybrid',11]],
+  'Seats':[['2 to 4',3],['5',1],['7 or more',4]]
+};
+$('filters').innerHTML=Object.entries(filters).map(([t,items])=>`
+  <div class="border-t border-slate-200 mt-8 pt-6">
+    <h3 class="font-head font-medium text-lg text-navy">${t}</h3>
+    <div class="mt-4 space-y-3.5">${items.map(([n,c])=>`<label class="flex items-center gap-3 text-slate-600"><input type="checkbox" class="w-5 h-5 rounded border-slate-300 accent-amber-500">${n}<span class="ml-auto text-slate-400">${c}</span></label>`).join('')}</div>
+  </div>`).join('');
+
+// Cars: [id, name, tag, rating, price, image file (exact name from folder)]
+const cars=[
+  ['suzuki-alto','Suzuki Alto','Hatchback','4.7','4,500','.suzuki alto.avif'],
+  ['honda-city','Honda City','Sedan','4.9','8,500','.honda city.avif'],
+  ['toyota-corolla','Toyota Corolla','Popular','4.8','12,500','.Toyota Corola.avif'],
+  ['toyota-hiace','Toyota Hiace','Van','4.8','18,000','.toyota hiace.avif']
+];
+const specs=[
+  ['<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 5a3 3 0 0 1 0 6M18 15c2 .5 3 2 3 5"/>','5'],
+  ['<path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l3-4"/>','Auto'],
+  ['<path d="M4 21V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v16M3 21h11M13 10h2a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V9l-3-3"/>','Petrol']
+];
+const heart='<path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11z"/>';
+
+$('cars').innerHTML=Array.from({length:12},(_,i)=>cars[i%4]).map(([f,n,tag,star,price,img])=>`
+  <article class="box overflow-hidden">
+    <div class="relative h-[200px] sm:h-[225px] bg-slate-200">
+      <img src="./${encodeURI(img)}" alt="${n}" loading="lazy" class="w-full h-full object-cover">
+      <span class="absolute top-4 left-4 bg-brand rounded-full px-3.5 py-2 text-xs font-bold text-deep">${tag}</span>
+      <button aria-label="Save ${n}" class="absolute top-4 right-4 grid place-items-center w-11 h-11 rounded-full bg-white text-navy" onclick="this.classList.toggle('text-red-500');this.firstElementChild.classList.toggle('fill-current')">${icon(heart,'w-6 h-6')}</button>
+    </div>
+    <div class="p-6 sm:p-7">
+      <div class="flex justify-between items-start gap-2"><h3 class="font-head text-xl sm:text-2xl text-navy">${n}</h3><span class="text-sm font-bold text-amber">★ ${star}</span></div>
+      <p class="text-sm text-slate-400 mt-2">or similar</p>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 border-y border-slate-100 my-5 py-4 text-sm text-slate-500">${specs.map(([d,t])=>`<span class="flex items-center gap-1.5">${icon(d)}${t}</span>`).join('')}</div>
+      <div class="flex justify-between items-center gap-3">
+        <p class="font-head font-bold text-xl sm:text-2xl text-navy">Rs. ${price}<small class="block mt-1 font-sans font-normal text-sm text-slate-400">/ day</small></p>
+        <a href="rides-view.html?car=${f}" class="btn !h-12 !px-6 !text-base">View car</a>
+      </div>
+    </div>
+  </article>`).join('');
+</script>
+</body>
+</html>

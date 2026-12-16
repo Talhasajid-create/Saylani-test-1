@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" style="color-scheme:light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
+<title>Raahi | Sign up</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{colors:{navy:'#10233f',deep:'#0b1b32',ink:'#172033',brand:'#f5a524',amber:'#d17c00'},fontFamily:{sans:['Inter','sans-serif'],head:['Sora','sans-serif']}}}}</script>
+</head>
+<body class="font-sans text-ink bg-[#2b2b2b]">
+<main class="min-h-screen grid lg:grid-cols-2 bg-[#2b2b2b]">
+  <aside class="hidden lg:flex flex-col justify-between sticky top-0 h-screen p-12 text-white bg-deep bg-cover bg-center bg-[url('auth-bg.jpg')]">
+    <a href="index.html" class="flex items-center gap-2.5 font-head font-bold text-2xl"><span class="bg-brand text-deep rounded-lg p-2"><svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/></svg></span>Raahi</a>
+    <figure>
+      <p class="text-brand tracking-widest">★★★★★</p>
+      <blockquote class="mt-4 max-w-[480px] font-head text-2xl leading-10">“Raahi makes getting around Lahore feel easy, safe and dependable.”</blockquote>
+      <figcaption class="mt-5 text-xs text-slate-400">— Hira, Raahi rider</figcaption>
+    </figure>
+  </aside>
+  <section class="bg-[#2b2b2b] px-5 py-8 sm:px-8">
+    <a href="index.html" class="inline-flex items-center gap-2 text-xs text-slate-300">← Back to home</a>
+    <div class="max-w-[430px] mx-auto mt-6">
+      <p class="text-xs font-bold tracking-[.14em] uppercase text-amber">Welcome to Raahi</p>
+      <h1 class="mt-4 font-head font-bold text-3xl sm:text-[34px] tracking-tight text-white">Create your account</h1>
+      <p class="mt-4 text-sm text-slate-400">Your next journey starts here.</p>
+      <nav class="grid grid-cols-2 mt-8 mb-6 p-1 rounded-lg bg-slate-100 text-sm font-semibold text-center leading-10">
+        <a href="login.html" class="text-slate-500">Log in</a>
+        <a href="signup.html" onclick="return false" class="rounded-md bg-white text-navy shadow">Sign up</a>
+      </nav>
+      <form id="form">
+        <label class="block mb-5 text-xs font-semibold text-slate-300">Full name<input id="name" required placeholder="Your full name" class="block w-full mt-2 h-12 rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-ink outline-none focus:border-brand"></label>
+        <label class="block mb-5 text-xs font-semibold text-slate-300">Phone or email<input id="contact" required placeholder="+92 300 0000000" class="block w-full mt-2 h-12 rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-ink outline-none focus:border-brand"></label>
+        <label class="block mb-5 text-xs font-semibold text-slate-300">Email<input id="email" type="email" required placeholder="you@example.com" class="block w-full mt-2 h-12 rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-ink outline-none focus:border-brand"></label>
+        <label class="block mb-5 text-xs font-semibold text-slate-300">Password<span class="relative block mt-2"><input id="password" type="password" required minlength="8" placeholder="At least 8 characters" class="w-full h-12 rounded-lg border border-slate-200 bg-white px-4 pr-16 text-sm font-normal text-ink outline-none focus:border-brand"><button type="button" id="eye" class="absolute right-3 inset-y-0 font-bold text-amber">Show</button></span></label>
+        <label class="block mb-5 text-xs font-semibold text-slate-300">Confirm password<input id="confirm" type="password" required minlength="8" placeholder="Repeat your password" class="block w-full mt-2 h-12 rounded-lg border border-slate-200 bg-white px-4 text-sm font-normal text-ink outline-none focus:border-brand"></label>
+        <label class="flex items-center gap-2 text-xs text-slate-300"><input type="checkbox" required class="w-4 h-4 accent-amber-500">I agree to the terms</label>
+        <button class="mt-6 w-full h-11 flex items-center justify-center gap-3 rounded-lg bg-brand text-deep text-sm font-semibold shadow-lg shadow-brand/20 hover:brightness-95">Create account <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="flex items-center gap-3 my-7 text-[11px] text-slate-300"><hr class="flex-1 border-slate-300">or continue with<hr class="flex-1 border-slate-300"></div>
+      <div class="grid grid-cols-2 gap-2.5 text-sm font-semibold text-white">
+        <button type="button" class="h-11 rounded-lg border border-slate-400 bg-transparent">G &nbsp; Google</button>
+        <button type="button" class="h-11 rounded-lg border border-slate-400 bg-transparent">● &nbsp; Apple</button>
+      </div>
+      <p class="mt-8 text-center text-xs text-slate-400">Need help? <a href="#" class="font-bold text-amber">Contact support</a></p>
+    </div>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id), pass=$('password'), again=$('confirm');
+$('eye').onclick=e=>{const h=pass.type=='password';pass.type=h?'text':'password';e.target.textContent=h?'Hide':'Show'};
+$('form').oninput=()=>again.setCustomValidity(again.value==pass.value?'':'Passwords do not match');
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  localStorage.setItem('raahiUser',JSON.stringify([$('contact'),$('email')].map(i=>i.value.trim().toLowerCase())));
+  alert('Account ban gaya! Ab log in karein.');
+  location.replace('login.html');
+};
+</script>
+</body>
+</html>
